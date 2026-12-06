@@ -1,0 +1,16 @@
+name: d3faultSettings
+version: 1.0.0
+main: me.d3fault.settings.SettingsPlugin
+api-version: '1.13'
+author: just4u
+description: Player settings menu (dialog and chest GUI) for just4u smp
+softdepend: [PlaceholderAPI, LuckPerms, TAB, d3faultTIERLIST]
+commands:
+  settings:
+    description: Open the settings menu
+    usage: /settings [category]
+    aliases: [setting, options]
+permissions:
+  d3faultsettings.use: {default: true, description: Open the settings menu and change settings}
+  d3faultsettings.reload: {default: op, description: Reload the settings plugin}
+  d3faultsettings.bypass: {default: op, description: Type commands that the settings menu has taken over}
