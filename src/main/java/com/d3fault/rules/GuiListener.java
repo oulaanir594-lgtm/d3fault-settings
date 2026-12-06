@@ -33,7 +33,7 @@ public final class GuiListener implements Listener {
                 && isRulesGui(event.getClickedInventory())
                 && event.getRawSlot() == LegacyGuiRuleView.CLOSE_SLOT
                 && event.getWhoClicked() instanceof Player player) {
-            plugin.getServer().getScheduler().runTask(plugin, player::closeInventory);
+            plugin.getServer().getScheduler().runTask(plugin, () -> player.closeInventory());
         }
     }
 
