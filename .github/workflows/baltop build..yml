@@ -1,0 +1,41 @@
+name: Build Baltop
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - "baltop/**"
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - "baltop/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: baltop
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+          cache-dependency-path: baltop/pom.xml
+
+      - name: Build with Maven
+        run: mvn -B clean package
+
+      - name: Upload built JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: baltop-plugin
+          path: baltop/target/*.jar
+          if-no-files-found: error
