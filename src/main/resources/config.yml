@@ -1,0 +1,120 @@
+# ʙᴀʟᴛᴏᴘ ─ economy leaderboard
+# All text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+
+# AUTO   = Dialog for 1.21.6+ Java clients, Chest for older clients and Bedrock
+# DIALOG = Dialog wherever the client can render it, Chest otherwise
+# CHEST  = always the 54-slot chest GUI
+gui-mode: AUTO
+
+# Let players change their own mode with /baltop mode
+allow-player-toggle: true
+
+leaderboard:
+  # 1-8. Each page holds 28 entries (max top 224).
+  max-pages: 8
+
+cache:
+  refresh-seconds: 60
+  # Players below this balance are not listed
+  min-balance: 0.01
+  # Skip players not seen for this many days (0 = disabled)
+  max-inactive-days: 0
+  # Names hidden from the leaderboard (case-insensitive)
+  exclude-names: []
+  # Pre-load skins for the top entries asynchronously
+  prefetch-heads: true
+  max-head-fetches-per-cycle: 30
+
+format:
+  currency-symbol: "$"
+  # Decimals for shorthand values ($1.54M). Values are truncated, never rounded up.
+  short-decimals: 2
+  suffixes: ["", "K", "M", "B", "T", "Q"]
+  exact-pattern: "#,##0.00"
+
+sounds:
+  # Sound key played on GUI clicks (empty to disable)
+  click: "ui.button.click"
+
+messages:
+  prefix: "<gradient:#00ACFF:#40E7FC><bold>ʙᴀʟᴀɴᴄᴇ</bold></gradient> <dark_gray>» </dark_gray>"
+  no-permission: "<red>ʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪssɪᴏɴ ᴛᴏ ᴅᴏ ᴛʜᴀᴛ."
+  players-only: "<red>ᴏɴʟʏ ᴘʟᴀʏᴇʀs ᴄᴀɴ ᴜsᴇ ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ ᴡɪᴛʜᴏᴜᴛ ᴀʀɢᴜᴍᴇɴᴛs."
+  player-not-found: "<red>ᴘʟᴀʏᴇʀ <white><player></white> ᴄᴏᴜʟᴅ ɴᴏᴛ ʙᴇ ꜰᴏᴜɴᴅ."
+  invalid-page: "<red>ᴘᴀɢᴇ ᴍᴜsᴛ ʙᴇ ʙᴇᴛᴡᴇᴇɴ <white>1</white> ᴀɴᴅ <white><pages></white>."
+  invalid-mode: "<red>ᴜsᴀɢᴇ: <white>/baltop mode [auto|dialog|chest]"
+  mode-changed: "<gray>ɢᴜɪ ᴍᴏᴅᴇ sᴇᴛ ᴛᴏ <#40E7FC><mode></#40E7FC> <dark_gray>(<gray>ᴀᴄᴛɪᴠᴇ: <#40E7FC><active></#40E7FC><dark_gray>)"
+  mode-unsupported: "<red>ʏᴏᴜʀ ᴄʟɪᴇɴᴛ ᴄᴀɴ'ᴛ ᴅɪsᴘʟᴀʏ ᴅɪᴀʟᴏɢs, ᴜsɪɴɢ ᴛʜᴇ ᴄʜᴇsᴛ ɢᴜɪ ɪɴsᴛᴇᴀᴅ."
+  toggle-disabled: "<red>ᴄʜᴀɴɢɪɴɢ ᴛʜᴇ ɢᴜɪ ᴍᴏᴅᴇ ɪs ᴅɪsᴀʙʟᴇᴅ ᴏɴ ᴛʜɪs sᴇʀᴠᴇʀ."
+  reloaded: "<gray>ᴄᴏɴꜰɪɢ ʀᴇʟᴏᴀᴅᴇᴅ."
+  unranked: "ᴜɴʀᴀɴᴋᴇᴅ"
+  balance-self:
+    - ""
+    - " <gradient:#00ACFF:#40E7FC><bold>ʏᴏᴜʀ ʙᴀʟᴀɴᴄᴇ</bold></gradient>"
+    - " <gray>ʙᴀʟᴀɴᴄᴇ <dark_gray>» <#00ACFF><balance> <dark_gray>(<gray><exact><dark_gray>)"
+    - " <gray>ʀᴀɴᴋ <dark_gray>» <#40E7FC><rank>"
+    - ""
+  balance-other:
+    - ""
+    - " <gradient:#00ACFF:#40E7FC><bold><player>'s ʙᴀʟᴀɴᴄᴇ</bold></gradient>"
+    - " <gray>ʙᴀʟᴀɴᴄᴇ <dark_gray>» <#00ACFF><balance> <dark_gray>(<gray><exact><dark_gray>)"
+    - " <gray>ʀᴀɴᴋ <dark_gray>» <#40E7FC><rank>"
+    - ""
+  console-header: "<gradient:#00ACFF:#40E7FC>ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ</gradient> <gray>(top 10)"
+  console-line: "<#40E7FC>#<rank> <white><player> <dark_gray>- <#00ACFF><balance>"
+
+gui:
+  texts:
+    jump: "ᴊᴜᴍᴘ ᴛᴏ ʏᴏᴜʀ ᴘᴀɢᴇ"
+    refresh: "ʀᴇꜰʀᴇsʜ ᴛʜᴇ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ"
+
+  chest:
+    title: "<gradient:#00ACFF:#40E7FC><bold>ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ</bold></gradient> <dark_gray>• <gray>ᴘᴀɢᴇ <#40E7FC><page><dark_gray>/<gray><pages>"
+    border-material: BLACK_STAINED_GLASS_PANE
+    entry:
+      name: "<#40E7FC><bold>#<rank></bold> <white><player>"
+      lore:
+        - ""
+        - " <gray>ʙᴀʟᴀɴᴄᴇ <dark_gray>» <#00ACFF><balance>"
+        - " <dark_gray><exact>"
+        - ""
+    buttons:
+      previous:
+        material: ARROW
+        name: "<#00ACFF><bold>« ᴘʀᴇᴠɪᴏᴜs"
+        lore:
+          - ""
+          - " <gray>ɢᴏ ᴛᴏ ᴘᴀɢᴇ <#40E7FC><target_page>"
+      next:
+        material: ARROW
+        name: "<#00ACFF><bold>ɴᴇxᴛ »"
+        lore:
+          - ""
+          - " <gray>ɢᴏ ᴛᴏ ᴘᴀɢᴇ <#40E7FC><target_page>"
+      rank:
+        # The viewer's own head is always used
+        material: PLAYER_HEAD
+        name: "<gradient:#00ACFF:#40E7FC><bold>ʏᴏᴜʀ ʀᴀɴᴋ</bold></gradient>"
+        lore:
+          - ""
+          - " <gray>ʀᴀɴᴋ <dark_gray>» <#40E7FC><your_rank>"
+          - " <gray>ʙᴀʟᴀɴᴄᴇ <dark_gray>» <#00ACFF><your_balance>"
+          - ""
+          - " <#40E7FC>ᴄʟɪᴄᴋ <gray>ᴛᴏ <action>"
+      close:
+        material: BARRIER
+        name: "<gray><bold>ᴄʟᴏsᴇ"
+        lore: []
+
+  dialog:
+    title: "<gradient:#00ACFF:#40E7FC><bold>ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ</bold></gradient> <dark_gray>• <gray>ᴘᴀɢᴇ <#40E7FC><page><dark_gray>/<gray><pages>"
+    subtitle: "<gray>ᴛʜᴇ ʀɪᴄʜᴇsᴛ ᴘʟᴀʏᴇʀs ᴏɴ ᴛʜᴇ sᴇʀᴠᴇʀ"
+    empty: "<gray>ɴᴏ ʙᴀʟᴀɴᴄᴇ ᴅᴀᴛᴀ ʏᴇᴛ."
+    entry-line: "<#40E7FC><bold>#<rank></bold> <white><player> <dark_gray>» <#00ACFF><balance>"
+    button-width: 120
+    buttons:
+      previous: "<#00ACFF>« ᴘʀᴇᴠɪᴏᴜs"
+      next: "<#00ACFF>ɴᴇxᴛ »"
+      rank: "<#40E7FC>ʏᴏᴜʀ ʀᴀɴᴋ <white><your_rank>"
+      rank-tooltip: "<gray>ʙᴀʟᴀɴᴄᴇ <#00ACFF><your_balance>"
+      close: "<gray>ᴄʟᴏsᴇ"

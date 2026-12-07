@@ -1,0 +1,35 @@
+name: d3faultBaltop
+version: '${project.version}'
+main: dev.baltop.BaltopPlugin
+api-version: '1.21'
+description: Economy balance and leaderboard with Dialog and Chest GUI
+softdepend: [Vault, ViaVersion, floodgate]
+
+commands:
+  baltop:
+    description: Open the balance leaderboard
+    aliases: [balancetop, rich]
+    permission: economy.baltop
+    usage: /<command> [page|mode|reload]
+  bal:
+    description: Check a balance and global rank
+    aliases: [balance, money]
+    permission: economy.bal
+    usage: /<command> [player]
+
+permissions:
+  economy.baltop:
+    description: Open the leaderboard
+    default: true
+  economy.baltop.mode:
+    description: Change your personal GUI mode
+    default: true
+  economy.bal:
+    description: Check your own balance
+    default: true
+  economy.bal.others:
+    description: Check other players' balances
+    default: true
+  economy.admin:
+    description: Reload the plugin
+    default: op
