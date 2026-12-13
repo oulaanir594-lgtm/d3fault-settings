@@ -1,0 +1,25 @@
+name: d3faultTIERLIST
+version: 1.9.3
+main: me.d3fault.tierlist.TierPlugin
+api-version: '1.21'
+folia-supported: true
+author: d3fault
+softdepend: [PlaceholderAPI, Vault]
+commands:
+  tierlist:
+    description: Tier menu, stats and leaderboards (/tierlist refresh)
+    usage: /tierlist help
+    aliases: [tier, tl]
+  stats:
+    description: Open player stats
+    usage: /stats [player]
+  draw:
+    description: Offer or accept a draw in a tier test
+    usage: /draw
+  tiertest:
+    description: CPVP tier tests
+    usage: /tiertest [join|leave|forfeit|status]
+permissions:
+  d3faulttierlist.use: {default: true}
+  d3faulttierlist.test: {default: true}
+  d3faulttierlist.admin: {default: op}
